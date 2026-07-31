@@ -1,0 +1,569 @@
+/* ============================================================
+   VisitaTecnica — estilos compartilhados entre todos os passos
+   ============================================================ */
+
+/* ---- Layout ---- */
+.page {
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* ---- Topbar ---- */
+.topbar {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 28px;
+}
+
+.tagPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--steel-dim);
+  color: var(--steel);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: var(--radius-sm);
+}
+
+.tagDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--steel);
+  flex-shrink: 0;
+}
+
+/* ---- Cabeçalho da página ---- */
+.pageHeader {
+  position: relative;
+  max-width: 900px;
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+
+.iconBtn {
+  position: absolute;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard);
+}
+
+.iconBtn:hover {
+  border-color: var(--steel-dim);
+  color: var(--steel);
+}
+
+.backBtn { left: 24px; }
+.kebabBtn { right: 24px; }
+
+/* ---- Dropdown kebab ---- */
+.dropdownWrapper {
+  position: absolute;
+  top: 42px;
+  right: 24px;
+  width: 210px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  z-index: 20;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  font-size: 13px;
+  color: var(--text-primary);
+  cursor: pointer;
+  border-bottom: 1px solid var(--line-soft);
+  transition: background var(--duration-fast) var(--ease-standard);
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-body);
+}
+
+.dropdownItem:last-child { border-bottom: none; }
+.dropdownItem:hover { background: var(--surface); }
+
+.dropdownItem svg {
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.dropdownItem.danger { color: var(--danger); }
+.dropdownItem.danger svg { color: var(--danger); }
+
+/* ---- Título ---- */
+.pageTitle {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ---- Conteúdo ---- */
+.content {
+  max-width: 900px;
+  margin: 26px auto 0;
+  padding: 0 24px;
+}
+
+/* ---- Card ---- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* ---- Passo 1: form rows ---- */
+.formInner {
+  padding: 32px 36px;
+}
+
+.formRow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.formRowLabel {
+  width: 170px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.formRowInput {
+  flex: 1;
+  background: var(--bg-void);
+  border: 1px solid var(--line);
+  color: var(--text-primary);
+  font-size: 14px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  outline: none;
+  font-family: var(--font-body);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              background var(--duration-fast) var(--ease-standard);
+}
+
+.formRowInput:focus {
+  border-color: var(--steel);
+  background: var(--surface-raised);
+}
+
+.formRowInput::placeholder { color: var(--text-faint); }
+
+.textareaBlock { margin-top: 22px; }
+
+.textareaLabel {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 90px;
+  background: var(--bg-void);
+  border: 1px solid var(--line);
+  color: var(--text-primary);
+  font-size: 14px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  outline: none;
+  resize: vertical;
+  font-family: var(--font-body);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              background var(--duration-fast) var(--ease-standard);
+}
+
+.textarea:focus {
+  border-color: var(--steel);
+  background: var(--surface-raised);
+}
+
+/* ---- Passo 2: checklist ---- */
+.sectionBar {
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 24px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.sectionBody { padding: 8px 28px 20px; }
+
+.qRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.qRow:last-child { border-bottom: none; }
+
+.qRow.sub { padding-left: 20px; }
+.qRow.sub .qText { color: var(--text-muted); font-size: 13.5px; }
+
+.qText {
+  font-size: 14.5px;
+  color: var(--text-primary);
+  max-width: 420px;
+  line-height: 1.5;
+}
+
+.pillGroup {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.pill {
+  border: 1px solid var(--line);
+  background: var(--bg-void);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard),
+              background var(--duration-fast) var(--ease-standard);
+  font-family: var(--font-body);
+}
+
+.pill:hover { border-color: var(--steel-dim); }
+
+.pill.selected {
+  border-color: var(--steel);
+  color: var(--steel);
+  background: var(--surface-raised);
+}
+
+.textInline {
+  width: 180px;
+  background: var(--bg-void);
+  border: 1px solid var(--line);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  outline: none;
+  font-family: var(--font-body);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              background var(--duration-fast) var(--ease-standard);
+}
+
+.textInline::placeholder { color: var(--text-faint); }
+.textInline:focus {
+  border-color: var(--steel);
+  background: var(--surface-raised);
+}
+
+/* ---- Ações ---- */
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  transition: all var(--duration-standard) var(--ease-standard);
+  white-space: nowrap;
+}
+
+.btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+.btnDangerOutline {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: transparent;
+}
+.btnDangerOutline:hover { background: rgba(224, 92, 92, 0.08); }
+
+.btnDark {
+  background: var(--panel);
+  color: var(--text-primary);
+  border-color: var(--line);
+}
+.btnDark:hover { border-color: var(--steel-dim); }
+
+.btnPrimary {
+  background: var(--steel);
+  color: var(--bg-void);
+  border-color: var(--steel);
+}
+.btnPrimary:hover { background: var(--steel-hover); }
+
+/* ---- Placeholder de passo não implementado ---- */
+.stepPlaceholder {
+  padding: 64px 24px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 640px) {
+  .formRow { flex-direction: column; align-items: flex-start; }
+  .formRowLabel { width: 100%; }
+  .qRow { flex-direction: column; align-items: flex-start; }
+  .sectionBody { padding: 8px 16px 16px; }
+  .formInner { padding: 20px 16px; }
+}
+
+/* ============================================================
+   Passo 4 — Registros Fotográficos
+   ============================================================ */
+
+.equipBlock {
+  padding: 28px 32px;
+}
+
+.equipBlock + .equipBlock {
+  border-top: 1px solid var(--line-soft);
+}
+
+.equipHead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 14px;
+}
+
+.equipField label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.equipField input {
+  width: 100%;
+  background: var(--bg-void);
+  border: 1px solid var(--line);
+  color: var(--text-primary);
+  font-size: 14px;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  outline: none;
+  text-align: center;
+  font-family: var(--font-body);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              background var(--duration-fast) var(--ease-standard);
+}
+
+.equipField input:focus {
+  border-color: var(--steel);
+  background: var(--surface-raised);
+}
+
+.uploadRow {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--steel-dim) var(--line-soft);
+}
+
+.uploadRow::-webkit-scrollbar { height: 3px; }
+.uploadRow::-webkit-scrollbar-track { background: var(--line-soft); border-radius: 2px; }
+.uploadRow::-webkit-scrollbar-thumb { background: var(--steel-dim); border-radius: 2px; }
+
+.uploadItem {
+  flex: 0 0 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.uploadTile {
+  height: 130px;
+  border: 1px dashed var(--line);
+  background: var(--bg-void);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--steel);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              background var(--duration-fast) var(--ease-standard);
+  position: relative;
+  overflow: hidden;
+}
+
+.uploadTile:hover {
+  border-color: var(--steel-dim);
+  background: var(--surface-raised);
+}
+
+.uploadTile svg {
+  width: 22px;
+  height: 22px;
+  opacity: 0.8;
+}
+
+.uploadTile span {
+  font-size: 12px;
+  font-family: var(--font-body);
+  color: var(--steel);
+  text-align: center;
+  padding: 0 8px;
+}
+
+.uploadTileAdd {
+  border-color: var(--steel-dim);
+}
+
+.uploadTilePreview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+.uploadTileRemove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--danger);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.uploadTile:hover .uploadTileRemove { opacity: 1; }
+
+.captionInput {
+  width: 100%;
+  background: var(--bg-void);
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-family: var(--font-body);
+  outline: none;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard);
+}
+
+.captionInput:focus {
+  border-color: var(--steel);
+  color: var(--text-primary);
+}
+
+.equipAddBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  border: 1px dashed var(--line);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard);
+}
+
+.equipAddBtn:hover {
+  border-color: var(--steel-dim);
+  color: var(--steel);
+}
+
+.equipAddBtn svg { width: 14px; height: 14px; }
+
+/* mobile passo 4 */
+@media (max-width: 640px) {
+  .equipHead { grid-template-columns: 1fr; }
+  .equipBlock { padding: 20px 16px; }
+}

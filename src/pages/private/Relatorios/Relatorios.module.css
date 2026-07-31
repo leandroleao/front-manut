@@ -1,0 +1,189 @@
+.page {
+  padding: 0;
+  background: var(--bg-void);
+  min-height: 100vh;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+/* ---- Topbar ---- */
+.topbar {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.backBtn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard);
+}
+
+.backBtn:hover {
+  border-color: var(--steel-dim);
+  color: var(--steel);
+}
+
+.topbarTitle {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* ---- Conteúdo ---- */
+.content {
+  max-width: 1280px;
+  margin: 28px auto 0;
+  padding: 0 24px 60px;
+}
+
+/* ---- Card de filtros ---- */
+.filterCard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.filterFields {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.filterField {
+  min-width: 160px;
+  flex: 1;
+}
+
+.filterLabel {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.filterSelect,
+.filterInput {
+  width: 100%;
+  background: var(--bg-void);
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: 13.5px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  outline: none;
+  font-family: var(--font-body);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard);
+}
+
+.filterSelect:focus,
+.filterInput:focus {
+  border-color: var(--steel);
+  color: var(--text-primary);
+}
+
+.filterActions {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+/* ---- Botões ---- */
+.btn {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  transition: all var(--duration-standard) var(--ease-standard);
+  white-space: nowrap;
+}
+
+.btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.btnOutline {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--line);
+}
+
+.btnOutline:hover {
+  color: var(--text-primary);
+  border-color: var(--steel-dim);
+}
+
+.btnPrimary {
+  background: var(--steel);
+  color: var(--bg-void);
+  border-color: var(--steel);
+}
+
+.btnPrimary:hover {
+  background: var(--steel-hover);
+}
+
+.btnDark {
+  background: var(--panel);
+  color: var(--text-primary);
+  border-color: var(--line);
+}
+
+.btnDark:hover {
+  border-color: var(--steel-dim);
+}
+
+/* ---- Ações superiores ---- */
+.topActions {
+  display: flex;
+  justify-content: flex-end;
+  margin: 14px 0;
+}
+
+/* ---- Card da tabela ---- */
+.tableCard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}

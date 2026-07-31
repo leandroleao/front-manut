@@ -1,0 +1,399 @@
+﻿/* =============================================
+   Login — fiel ao design system (dark default)
+   ============================================= */
+
+/* Layout raiz: dois paineis lado a lado */
+.loginPage {
+  display: flex;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+/* ---- Painel esquerdo: brand ---- */
+.brandPanel {
+  position: relative;
+  width: 56%;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 56px 64px;
+  overflow: hidden;
+}
+
+.gridOverlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(95,168,201,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(95,168,201,0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.contourSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.brandTop {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brandMark {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--steel-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brandName {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.brandName strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.brandMid {
+  position: relative;
+  z-index: 2;
+  max-width: 460px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--steel);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: var(--steel);
+  display: block;
+  flex-shrink: 0;
+}
+
+.brandTitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 42px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.brandDesc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 400px;
+}
+
+.brandBottom {
+  position: relative;
+  z-index: 2;
+}
+
+.statusLine {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-faint);
+  display: flex;
+  gap: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-soft);
+  letter-spacing: 0.02em;
+  flex-wrap: wrap;
+}
+
+.statusItem {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brass);
+  box-shadow: 0 0 6px rgba(201,164,106,0.7);
+  flex-shrink: 0;
+}
+
+.dotOnline {
+  background: var(--success);
+  box-shadow: 0 0 6px rgba(111,207,151,0.7);
+}
+
+/* ---- Painel direito: form ---- */
+.formPanel {
+  width: 44%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-void);
+  position: relative;
+}
+
+.themeToggle {
+  position: absolute;
+  top: 32px;
+  right: 40px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: border-color var(--duration-standard) var(--ease-standard),
+              color var(--duration-standard) var(--ease-standard);
+}
+
+.themeToggle:hover {
+  border-color: var(--steel-dim);
+  color: var(--steel);
+}
+
+/* Card com moldura de canto (assinatura visual) */
+.formCard {
+  position: relative;
+  width: 380px;
+  padding: 44px 4px;
+}
+
+.formCard::before,
+.formCard::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--steel-dim);
+  border-style: solid;
+}
+
+.formCard::before {
+  top: 0;
+  left: -24px;
+  border-width: 1px 0 0 1px;
+}
+
+.formCard::after {
+  bottom: 0;
+  right: -24px;
+  border-width: 0 1px 1px 0;
+}
+
+.formEyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 14px;
+}
+
+.formTitle {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.formSubtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 36px;
+}
+
+/* Campos */
+.field {
+  margin-bottom: 22px;
+}
+
+.fieldLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.req {
+  color: var(--brass);
+  font-family: var(--font-body);
+}
+
+.fieldInput {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  padding: 13px 14px;
+  outline: none;
+  border-radius: var(--radius-sm);
+  transition: border-color var(--duration-standard) var(--ease-standard),
+              background var(--duration-standard) var(--ease-standard);
+}
+
+.fieldInput::placeholder {
+  color: var(--text-faint);
+}
+
+.fieldInput:focus {
+  border-color: var(--steel);
+  background: var(--surface-raised);
+}
+
+/* Linha lembrar / esqueceu */
+.rowBetween {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: -8px 0 28px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.remember input {
+  accent-color: var(--steel);
+}
+
+.forgot {
+  font-size: 13px;
+  color: var(--steel);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.forgot:hover {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+/* Erro */
+.errorMsg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(224, 92, 92, 0.08);
+  border: 1px solid rgba(224, 92, 92, 0.35);
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--danger);
+  margin-bottom: 20px;
+  border-radius: var(--radius-sm);
+}
+
+/* Botao principal */
+.btnEnter {
+  width: 100%;
+  padding: 14px;
+  background: var(--steel);
+  color: var(--bg-void);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background var(--duration-standard) var(--ease-standard),
+              transform var(--duration-fast) var(--ease-standard);
+}
+
+.btnEnter:hover:not(:disabled) {
+  background: var(--steel-hover);
+}
+
+.btnEnter:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btnEnter:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Rodape */
+.formFooter {
+  margin-top: 28px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+/* Responsivo: oculta painel de marca em telas pequenas */
+@media (max-width: 860px) {
+  .brandPanel {
+    display: none;
+  }
+
+  .formPanel {
+    width: 100%;
+    padding: var(--space-6) var(--space-4);
+    align-items: flex-start;
+    padding-top: 80px;
+  }
+
+  .formCard {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}

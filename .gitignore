@@ -1,0 +1,74 @@
+# ============================================================
+# .gitignore — Manutenção Offshore Frontend
+# ============================================================
+
+# ---- Variáveis de Ambiente ----
+.env
+.env.local
+.env.*.local
+.env.production.local
+
+# ---- Design System & Documentação ----
+.github/
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+*.code-workspace
+
+# ---- Dependencies ----
+node_modules/
+pnpm-lock.yaml
+yarn.lock
+package-lock.json
+.pnp
+.pnp.js
+
+# ---- Build & Output ----
+dist/
+build/
+out/
+.next/
+.nuxt/
+coverage/
+.cache/
+
+# ---- IDE & Editor ----
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+*.iml
+.fleet/
+
+# ---- Logs ----
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ---- Testing ----
+.coverage/
+.nyc_output/
+coverage/
+*.lcov
+
+# ---- OS ----
+Thumbs.db
+.DS_Store
+
+# ---- Temporary ----
+tmp/
+temp/
+*.tmp
+
+# ---- Browser Extensions ----
+.wext/
+dist-browser/
